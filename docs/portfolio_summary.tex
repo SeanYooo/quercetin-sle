@@ -1,0 +1,235 @@
+% portfolio_summary.tex -- two-page research summary
+% Compile: pdflatex portfolio_summary.tex (run twice so \cite references resolve)
+% Standard TeX Live / MiKTeX / Overleaf packages only. No .bib file, no shell-escape.
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Reproducing the molecular docking in a quercetin and systemic lupus erythematosus study},
+  pdfauthor={Sean Michael S. Caguiwa}
+}
+
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\titlespacing*{\section}{0pt}{7pt}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{1pt}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\setlength{\parskip}{1pt}
+\setlength{\tabcolsep}{5pt}
+
+\title{\vspace{-1.6em}Reproducing the molecular docking in an \emph{in silico} and
+\emph{in vitro} study of quercetin from shallot for systemic lupus erythematosus}
+
+\author{Sean Michael S. Caguiwa \\
+\small Emiliano Tria Tirona Memorial National Integrated High School, Senior High School Department \\[1pt]
+\small Original study with Kurt Alvin G. Encarnacion, Jhorge Avan S. Germino, Althea Cassandra I. Delara \\
+\small and Calixe Joe Balbastro; research adviser Ceejay P. Isaac}
+
+\date{\small November 2025}
+
+\begin{document}
+
+\maketitle
+\vspace{-1.4em}
+
+\begin{abstract}
+\noindent\small
+A 2025 senior high school study docked quercetin isolated from shallot (\emph{Allium
+ascalonicum}) against seven proteins associated with systemic lupus erythematosus (SLE).
+I rebuilt that docking from public sources alone: structures from the RCSB Protein Data
+Bank, ligand from PubChem, AutoDock Vina 1.2.7 pinned and checksum-verified, ten
+replicates per target at fixed seeds. The manuscript never recorded its grid box
+coordinates, so every box centre had to be re-derived by a declared rule. One target of
+seven reproduces --- MCL-1, at $-8.13 \pm 0.19$ against a reported $-8.2$~kcal/mol ---
+and it is the only one whose structure holds a drug-like ligand in a characterised
+pocket. The headline result, $-10.1$~kcal/mol against S100A8, does not reproduce under
+any box I can construct, and one target reported as NRF2 is in fact a second KEAP1
+construct. The conclusion is that the docking is not reproducible from the manuscript as
+written --- not that the original conclusions are wrong.
+\end{abstract}
+
+\vspace{-0.8em}
+{\footnotesize\noindent\textit{Roles.} I was team lead and first author on the original
+study and am sole author of the reproduction reported here. The laboratory work, data
+collection and the original manuscript were the work of the five-person student team
+named above.\par}
+
+\section{Background}
+
+The original study --- \textit{``In silico and in vitro analyses of the antioxidant,
+immunotropic, and pharmacokinetic properties of isolated quercetin from shallot (Allium
+ascalonicum) parts ethanolic extract for systemic lupus erythematosus therapeutic
+potential''} (2025) --- profiled quercetin across shallot plant parts by HPLC, ran an egg
+albumin protein denaturation assay (fresh skin, 92.78\% inhibition, against a diclofenac
+sodium control at 89.00\%), predicted antioxidant activity with PASS, profiled
+pharmacokinetics with SwissADME and Osiris, and docked quercetin against seven
+SLE-associated proteins with AutoDock Vina \cite{trott2010,eberhardt2021}. The raw
+wet-lab data no longer exists. This work therefore reproduces only the docking.
+
+\section{The reproducibility problem}
+
+The manuscript never recorded its grid box coordinates. Its methods text reads, verbatim:
+``a grid box with specified dimensions (X \AA{} $\times$ Y \AA{} $\times$ Z \AA{}),
+centered at the origin'' --- placeholders that were never filled in, and the appendix
+research plan carries the same unfilled template. Box placement is the single largest
+lever on a docking score \cite{feinstein2015}, so this is not a cosmetic omission.
+
+Box \emph{size} was recovered indirectly: rendering the manuscript's Figure~9
+AutoDockTools screenshot at 300~dpi gives $40 \times 40 \times 40$ grid points at
+0.375~\AA{} spacing, that is $15 \times 15 \times 15$~\AA{}. Every box \emph{centre} was
+re-derived here by one of four declared methods --- co-crystal ligand centroid,
+protein--protein interface centroid, published binding-site residues, or whole-protein
+blind search. The settings \texttt{exhaustiveness}~8, \texttt{num\_modes}~9 and
+\texttt{energy\_range}~3 were inferred, because all eight manuscript tables list exactly
+nine modes, which is Vina's default.
+
+\section{Method}
+
+Receptors came from the RCSB PDB and quercetin from PubChem (CID 5280343). Receptor
+PDBQT files were prepared with Open Babel 3.2.1 \cite{oboyle2011} and the ligand PDBQT
+with Meeko 0.9.0. AutoDock Vina 1.2.7 was pinned and SHA-256 verified. Each target ran as
+ten replicates at fixed seeds 20251101--20251110: 120 Vina runs, about 22 minutes on an
+Apple Silicon laptop. Five targets also received a whole-protein blind control at
+\texttt{exhaustiveness}~32 as an internal check on pocket choice and search depth.
+
+\section{Results}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Best-mode affinity (kcal/mol), mean $\pm$ SD over ten replicates at fixed seeds,
+against the value reported in the original study.}
+\begin{tabular}{llrrr}
+\toprule
+Target & PDB & Site-directed & Blind & Original \\
+\midrule
+MCL-1              & 4ZBF & $-8.13 \pm 0.19$ & ---              & $-8.2$  \\
+KEAP1 Kelch domain & 4IFJ & $-7.80 \pm 0.31$ & $-9.44 \pm 0.01$ & $-9.5$  \\
+Interleukin-22     & 3DLQ & $-6.77 \pm 0.02$ & $-7.30 \pm 0.01$ & $-8.4$  \\
+S100A8             & 1MR8 & $-6.49 \pm 0.00$ & $-6.50 \pm 0.01$ & $-10.1$ \\
+Interleukin-21     & 3TGX & $-4.97 \pm 0.00$ & $-6.51 \pm 0.03$ & $-8.1$  \\
+BCL6 BTB/POZ       & 4U2M & $-5.30 \pm 0.23$ & $-6.04 \pm 0.01$ & $-8.2$  \\
+KEAP1 BTB domain   & 6FFM & $-4.60 \pm 0.04$ & ---              & $-9.5$  \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\begin{minipage}{0.94\linewidth}
+\footnotesize
+MCL-1 and KEAP1 BTB have co-crystallised ligands, so no blind control was run for them.
+The S100A8 ``site-directed'' value is itself a blind search, because no pocket is defined
+for that protein; its blind column is the same box at \texttt{exhaustiveness}~32. The
+manuscript labels 6FFM as NRF2.
+\end{minipage}
+\end{table}
+
+\IfFileExists{../figures/affinity_comparison.png}{%
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.80\linewidth}
+\includegraphics[width=\linewidth]{../figures/affinity_comparison.png}
+\end{minipage}
+\caption{Reproduced affinities against the values reported in the original study. Only
+MCL-1 lands within replicate spread of its reported value.}
+\end{figure}
+}{}
+
+\section{Discussion}
+
+\subsection*{1. 6FFM is not NRF2}
+The DBREF record of 6FFM maps chain A to UniProt Q14145 (KEAP1\_HUMAN), residues
+48--180, and the entry title is ``Crystal structure of human KEAP1 BTB domain in complex
+with isoxazoline-based inhibitor''. NRF2 is UniProt Q16236, a different protein. The
+study therefore docked two KEAP1 constructs --- the Kelch domain (4IFJ) and the BTB
+domain (6FFM) --- and never NRF2, reporting both at $-9.5$~kcal/mol under different
+names \cite{lo2006}. The 6FFM ligand D8N is covalently bonded to Cys151 (LINK record,
+1.81~\AA{}) and the deposited site comprises only Lys131 and Cys151: a covalent-warhead
+pocket, not a flavonoid-shaped cavity.
+
+\subsection*{2. Only MCL-1 reproduces}
+At $-8.13$ against a reported $-8.2$~kcal/mol, MCL-1 lands within 0.07. It is the only
+structure in the set with a drug-like ligand co-crystallised in a characterised pocket,
+which is to say the only target for which the manuscript's own box rule identifies a
+site. Where the original method was well defined, it replicates.
+
+\subsection*{3. Where it fails, a blind box lands closer than the real pocket}
+For the KEAP1 Kelch domain, docking into the Nrf2 pocket gives $-7.80$ while a blind
+whole-protein search gives $-9.44$, against a reported $-9.5$. The same direction holds
+for IL-21, IL-22 and BCL6. A blind box lets the search keep the single most favourable
+crevice found anywhere on the surface, which inflates the best-mode score. That the
+original's numbers sit closer to the blind runs than to the site-directed ones is
+consistent with boxes that were large or loosely placed.
+
+\subsection*{4. The headline S100A8 result does not reproduce}
+The reported $-10.1$~kcal/mol does not reproduce under any box. The runs give $-6.49$ at
+\texttt{exhaustiveness}~8 and $-6.50$ at 32, agreeing to within 0.02, so the gap is not
+undersampling; and a whole-protein box already contains every site, so it is not
+placement either. For scale, $-10.1$~kcal/mol implies
+$K_\mathrm{d} \approx 4 \times 10^{-8}$~M --- nanomolar --- for a flavonoid against a
+93-residue EF-hand protein with no experimentally validated small-molecule binding site
+\cite{bjork2009}.
+
+\section{Limitations}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item \emph{In silico} only. Docking scores are predicted binding affinities, not
+  evidence of a therapeutic effect.
+  \item AutoDock Vina's benchmarked RMSE is about 2.85~kcal/mol, larger than most of the
+  gaps in the table above; small differences between columns should be read as noise.
+  \item Box placement here is reconstructed, not recovered, and it is the single largest
+  lever on a docking score --- an explanation that is unfalsifiable from the manuscript.
+  \item The conclusion is that the docking is \textbf{not reproducible from the
+  manuscript as written}, \textbf{not} that the original conclusions are wrong.
+\end{itemize}
+
+\section{Availability}
+
+Code, pinned dependencies, derived box definitions, per-replicate logs and analysis
+scripts are public at \url{https://github.com/SeanYooo/quercetin-sle}. Because the seeds
+are fixed, a rerun on the same platform reproduces the result tables exactly.
+
+\begin{thebibliography}{9}
+\footnotesize
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{trott2010}
+O. Trott and A. J. Olson. AutoDock Vina.
+\emph{Journal of Computational Chemistry}, 31(2):455--461, 2010.
+
+\bibitem{eberhardt2021}
+J. Eberhardt, D. Santos-Martins, A. F. Tillack, and S. Forli. AutoDock Vina 1.2.0.
+\emph{Journal of Chemical Information and Modeling}, 61(8):3891--3898, 2021.
+
+\bibitem{lo2006}
+S.-C. Lo, X. Li, M. T. Henzl, L. J. Beamer, and M. Hannink. Structure of the Keap1:Nrf2
+interface. \emph{The EMBO Journal}, 25:3605--3617, 2006.
+
+\bibitem{bjork2009}
+P. Bjork et al. Identification of human S100A9 as a novel target for treatment of
+autoimmune disease via binding to quinoline-3-carboxamides.
+\emph{PLoS Biology}, 7(4):e1000097, 2009.
+
+\bibitem{feinstein2015}
+J. A. Feinstein and M. Brylinski. Calculating an optimal box size for ligand docking and
+virtual screening against experimental and predicted binding pockets.
+\emph{Journal of Cheminformatics}, 7:18, 2015.
+
+\bibitem{oboyle2011}
+N. M. O'Boyle et al. Open Babel: An open chemical toolbox.
+\emph{Journal of Cheminformatics}, 3:33, 2011.
+
+\end{thebibliography}
+
+\end{document}
