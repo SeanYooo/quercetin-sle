@@ -1,7 +1,7 @@
 # Rebuilding a Seven-Target Docking Study from Public Sources: a reproducibility report
 
 **Sean Michael S. Caguiwa** — team lead and first author of the original study; author of this reproduction.
-Co-researchers: Kurt Alvin G. Encarnacion, Jhorge Avan S. Germino, Althea Cassandra I. Delara, Calixe Joe Balbastro. Adviser: Ceejay P. Isaac. Senior High School Department, Emiliano Tria Tirona Memorial National Integrated High School, November 2025.
+Co-researchers: Kurt Alvin G. Encarnacion, Jhorge Avan S. Germino, Althea Cassandra I. Delara, Calixe Joe Balbastro. Adviser: Ceejay P. Isaac. Senior High School Department, Emiliano Tria Tirona Memorial National Integrated High School, November 2025. This reproduction: December 2026.
 
 ## Abstract
 
@@ -43,7 +43,7 @@ Mean ± SD over 10 replicates, best-mode affinity, kcal/mol:
 
 ## Scope of these results
 
-The conclusion is that **this docking is reproducible for one target of seven and not for the other six, from the manuscript as written** — not that the original conclusions are wrong. The 6FFM assignment aside, the discrepancies here are reproducibility gaps, not errors in the team's work. Box placement here is reconstructed, not recovered; it is the largest single lever on a docking score and unfalsifiable from the manuscript alone. Vina's benchmarked RMSE against measured affinities is about 2.85 kcal/mol, larger than most gaps above, so small differences between columns are noise. All of this is in silico: docking scores are predicted binding affinities, not evidence of a therapeutic effect. The wet-lab portion was not re-run and its raw data is gone.
+The conclusion is that **this docking is reproducible for one target of seven and not for the other six, from the manuscript as written** — not that the original conclusions are wrong. The 6FFM assignment aside, the discrepancies here are reproducibility gaps, not errors in the team's work. Box placement here is reconstructed, not recovered; it is the largest single lever on a docking score and unfalsifiable from the manuscript alone. Vina's authors report a standard error of 2.85 kcal/mol against measured affinities for its scoring function (Trott & Olson, *J Comput Chem* 2010, 31:455); MCL-1 aside, which reproduces at 0.07, two of the six remaining gaps fall inside that figure (IL-22 at 1.63, KEAP1 Kelch at 1.70) and four fall outside it (BCL-6 at 2.90, IL-21 at 3.12, S100A8 at 3.61, KEAP1 BTB at 4.90), with BCL-6 outside by only 0.05, so differences smaller than this figure should be read as noise. All of this is in silico: docking scores are predicted binding affinities, not evidence of a therapeutic effect. The wet-lab portion was not re-run and its raw data is gone.
 
 ## Stack
 

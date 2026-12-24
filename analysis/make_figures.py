@@ -98,8 +98,9 @@ def comparison_figure(summary: pd.DataFrame) -> Path:
     fig.text(
         0.012, 0.012,
         "Rerun points are mean ± SD over 10 seeded replicates. More negative = stronger predicted binding.\n"
-        "Docking scores are predicted affinities, not evidence of a therapeutic effect; Vina's benchmarked\n"
-        "RMSE (~2.85 kcal/mol) exceeds most differences shown here.",
+        "Docking scores are predicted affinities, not evidence of a therapeutic effect. Vina's authors report\n"
+        "a standard error of 2.85 kcal/mol for its scoring function (Trott & Olson 2010): of the six gaps\n"
+        "here that do not reproduce, two fall inside that figure and four fall outside it.",
         fontsize=7.5, color="#666666",
     )
     fig.tight_layout(rect=(0, 0.06, 1, 1))

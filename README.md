@@ -97,10 +97,15 @@ Affinity" but report no n, so how much of its spread was averaged away is unknow
 
 The 6FFM assignment is the one substantive error identified here. Everything else is a
 reproducibility gap, not a mistake in the team's work. Box placement is the single
-largest lever on a docking score, the original box coordinates were never recorded, and
-Vina's own benchmarked RMSE (~2.85 kcal/mol) exceeds most of the gaps above. The honest
-summary is that this docking is **reproducible for one target of seven and not for the
-other six, from the manuscript as written** — not that its conclusions are wrong.
+largest lever on a docking score, and the original box coordinates were never recorded.
+Vina's authors report a standard error of 2.85 kcal/mol for its scoring function (Trott
+& Olson 2010, see [`docs/citations.md`](docs/citations.md)). MCL-1 reproduces, at a gap
+of 0.07. Of the six targets that do not, two fall inside that figure (IL-22 at 1.63 and
+KEAP1 Kelch at 1.70) and four fall outside it (BCL-6 at 2.90, IL-21 at 3.12, S100A8 at
+3.61, and the KEAP1 BTB construct at 4.90). BCL-6 sits only 0.05 outside that figure, so
+read that one as borderline. The honest summary is that this docking is **reproducible
+for one target of seven and not for the other six, from the manuscript as written** —
+not that its conclusions are wrong.
 
 ## Full docking parameters
 
@@ -151,7 +156,7 @@ Read the results with all of these in mind.
 
 - **In silico and in vitro only.** No cell models, no animal models, no clinical data. Nothing here shows that quercetin treats SLE.
 - **Docking scores are predicted binding affinities, not evidence of a therapeutic effect.** A favourable Vina score says a molecule fits a pocket in a scoring function's estimation. It is not potency, not efficacy, not selectivity, and not bioavailability.
-- **Scoring-function error exceeds most of the differences discussed here.** AutoDock Vina's benchmarked RMSE against measured affinities is around 2.85 kcal/mol, which is larger than nearly every gap in the results table. Treat small differences between columns as noise.
+- **Scoring-function error is comparable to the gaps discussed here.** AutoDock Vina's authors report a standard error of 2.85 kcal/mol against measured affinities for its scoring function (Trott & Olson 2010, see [`docs/citations.md`](docs/citations.md)). MCL-1 reproduces, at a gap of 0.07. Of the six targets that do not, two fall inside that figure (IL-22 at 1.63, KEAP1 Kelch at 1.70) and four fall outside it (BCL-6 at 2.90, IL-21 at 3.12, S100A8 at 3.61, KEAP1 BTB at 4.90), with BCL-6 outside by only 0.05. Treat differences smaller than this figure as noise; the four larger gaps are not accounted for by scoring-function error alone.
 - **Box placement is reconstructed, not recovered.** The original box centres were never written down. Different placement is the single most likely reason a rerun value differs from the original, and it is unfalsifiable from the manuscript alone.
 - **Three targets have no defined small-molecule pocket.** IL-21, IL-22 and S100A8 are not established druggable targets with characterised binding sites. Boxes for them were placed on protein–protein interfaces or over the whole protein, which is a defensible choice but not the same as docking into a real pocket.
 - **The protein denaturation assay is a proxy.** Inhibition of heat-induced egg albumin denaturation is a cheap bench screen for anti-inflammatory potential. It is not an immunological assay and it says nothing specific about lupus.

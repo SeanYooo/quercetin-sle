@@ -36,7 +36,7 @@ Pipeline Verification, Structural Curation, and Reproducibility Requirements}
 \small Original study with Kurt Alvin G. Encarnacion, Jhorge Avan S. Germino, Althea Cassandra I. Delara \\
 \small and Calixe Joe Balbastro; research adviser Ceejay P. Isaac}
 
-\date{\small November 2025}
+\date{\small Original study November 2025; this reproduction December 2026}
 
 \begin{document}
 
@@ -193,8 +193,12 @@ $K_\mathrm{d} \approx 4 \times 10^{-8}$~M --- nanomolar --- for a flavonoid agai
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
   \item \emph{In silico} only. Docking scores are predicted binding affinities, not
   evidence of a therapeutic effect.
-  \item AutoDock Vina's benchmarked RMSE is about 2.85~kcal/mol, larger than most of the
-  gaps in the table above; small differences between columns should be read as noise.
+  \item AutoDock Vina's authors report a standard error of 2.85~kcal/mol for its scoring
+  function \cite{trott2010}. MCL-1 reproduces, at a gap of 0.07. Of the six targets
+  that do not, two fall inside that figure (IL-22 at 1.63, KEAP1 Kelch at 1.70) and
+  four fall outside it (BCL-6 at 2.90, IL-21 at 3.12, S100A8 at 3.61, KEAP1 BTB at
+  4.90), with BCL-6 outside by only 0.05. Differences smaller than this figure should
+  be read as noise.
   \item Box placement here is reconstructed, not recovered, and it is the single largest
   lever on a docking score --- an explanation that is unfalsifiable from the manuscript.
   \item The conclusion is that the docking is \textbf{reproducible for one target of
