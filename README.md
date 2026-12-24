@@ -150,7 +150,7 @@ Read the results with all of these in mind.
 Requires macOS or Linux, Python 3.14, and Open Babel. On Apple Silicon the Vina release binary is x86_64 and runs under Rosetta 2.
 
 ```bash
-git clone <this-repo> && cd quercetin-sle
+git clone https://github.com/SeanYooo/quercetin-sle.git && cd quercetin-sle
 ```
 
 ```bash
