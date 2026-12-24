@@ -209,3 +209,7 @@ The laboratory work, data collection and the original manuscript were the work o
 **(a) The original study.** AI was used for idea generation and discussion only. The study design, laboratory work, data analysis and the writing of the manuscript were done by the student team.
 
 **(b) This repository.** Built with Claude Code. The docking runs in `docking/` are real AutoDock Vina executions, not generated numbers — every replicate has its own log under `docking/results/raw/` with the exact command line that produced it. The parameter extraction from the manuscript, the box-derivation logic, the analysis scripts and this documentation were written with AI assistance and checked against the manuscript and the PDB files.
+
+## License
+
+MIT — see [LICENSE](LICENSE). This covers the code, configuration and documentation here. It does not cover the underlying 2025 manuscript, the structures retrieved from the RCSB Protein Data Bank, or AutoDock Vina, each of which carries its own terms.
