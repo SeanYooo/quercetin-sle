@@ -89,6 +89,27 @@ the contact residues line the canonical p2 hydrophobic pocket, so the 4M7 centro
 sound proxy for the BH3 groove. **NOT VERIFIED:** the Burke 2015 full text, in which the
 authors describe the site in their own words.
 
+## Vina's 2.85 kcal/mol standard error
+
+The error margin quoted in `README.md`, `analysis/make_figures.py`,
+`docs/portfolio_summary.md` and `docs/portfolio_summary.tex` comes from the AutoDock
+Vina paper itself. The paper's own word is *standard error*, so it is quoted that way
+here and not as an RMSE.
+
+| Claim | Source |
+|---|---|
+| "Vina achieves a comparatively low standard error of 2.85 kcal/mol", reported for the 190-complex AutoDock 4 test set shown in the paper's Figure 7 | Trott & Olson, "AutoDock Vina: improving the speed and accuracy of docking with a new scoring function, efficient optimization and multithreading", *J Comput Chem* 2010, 31(2):455–461, DOI 10.1002/jcc.21334 — https://pmc.ncbi.nlm.nih.gov/articles/PMC3041641/ (author manuscript; full text opened) |
+| "The standard error for the 116 complexes not in PDBbind was 2.75 kcal/mol" | same paper, same section (74 of the 190 complexes are also in PDBbind, Vina's training set; the 2.75 figure is the held-out check against overfitting) |
+
+Two things this figure is not. It is not a per-target confidence interval for any run in
+this repository: it is the spread of predicted against measured affinities across a
+benchmark set, and it says nothing about how far any individual score here is from the
+truth. And it is not a threshold that settles a disagreement. Of the seven primary runs,
+MCL-1 reproduces at 0.07; of the six that do not, IL-22 (1.63) and KEAP1 Kelch (1.70)
+fall inside 2.85, while BCL-6 (2.90), IL-21 (3.12), S100A8 (3.61) and the KEAP1 BTB
+construct (4.90) fall outside it. BCL-6 is outside by 0.05, so it should not be read as
+a clear case either way.
+
 ## Access limitations during the source check
 
 PMC, Europe PMC, ScienceDirect, Springer/BMC, Wiley and ACS all refused automated access
