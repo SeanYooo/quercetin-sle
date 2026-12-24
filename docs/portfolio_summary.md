@@ -1,7 +1,7 @@
 # Rebuilding a Seven-Target Docking Study from Public Sources: a reproducibility report
 
 **Sean Michael S. Caguiwa** — team lead and first author of the original study; author of this reproduction.
-Co-researchers: Kurt Alvin G. Encarnacion, Jhorge Avan S. Germino, Althea Cassandra I. Delara, Calixe Joe Balbastro. Adviser: Ceejay P. Isaac. Senior High School Department, Emiliano Tria Tirona Memorial National Integrated High School, November 2025.
+Co-researchers: Kurt Alvin G. Encarnacion, Jhorge Avan S. Germino, Althea Cassandra I. Delara, Calixe Joe Balbastro. Adviser: Ceejay P. Isaac. Senior High School Department, Emiliano Tria Tirona Memorial National Integrated High School, November 2025. This reproduction: December 2026.
 
 ## Abstract
 
