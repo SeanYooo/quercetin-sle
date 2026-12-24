@@ -212,4 +212,4 @@ The laboratory work, data collection and the original manuscript were the work o
 
 ## License
 
-MIT — see [LICENSE](LICENSE). This covers the code, configuration and documentation here. It does not cover the underlying 2025 manuscript, the structures retrieved from the RCSB Protein Data Bank, or AutoDock Vina, each of which carries its own terms.
+MIT — see [LICENSE](LICENSE). Anthropic claims no copyright in Claude's output, so copyright is held by the author. This covers the code, configuration and documentation here. It does not cover the underlying 2025 manuscript, the structures retrieved from the RCSB Protein Data Bank, or AutoDock Vina, each of which carries its own terms.
