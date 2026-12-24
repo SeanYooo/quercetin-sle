@@ -1,0 +1,193 @@
+{
+  "S100A8": {
+    "pdb_id": "1MR8",
+    "method": "whole",
+    "manuscript_affinity": -10.1,
+    "primary": {
+      "center": [
+        18.61,
+        11.347,
+        36.698
+      ],
+      "size": [
+        61.832,
+        49.842,
+        63.191
+      ],
+      "derivation": "whole-protein blind search: bounding box of 1470 receptor atoms plus 6.0 A padding on each side"
+    },
+    "blind_control": {
+      "center": [
+        18.61,
+        11.347,
+        36.698
+      ],
+      "size": [
+        61.832,
+        49.842,
+        63.191
+      ],
+      "derivation": "whole-protein blind search: bounding box of 1470 receptor atoms plus 6.0 A padding on each side"
+    }
+  },
+  "KEAP1_Kelch": {
+    "pdb_id": "4IFJ",
+    "method": "residues",
+    "manuscript_affinity": -9.5,
+    "primary": {
+      "center": [
+        9.155,
+        24.857,
+        75.607
+      ],
+      "size": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "derivation": "centroid of 118 atoms of binding-site residues 334,363,380,382,414,415,483,508,525,530,555,572,602"
+    },
+    "blind_control": {
+      "center": [
+        -0.345,
+        32.977,
+        67.364
+      ],
+      "size": [
+        64.411,
+        60.1,
+        59.465
+      ],
+      "derivation": "whole-protein blind search: bounding box of 2217 receptor atoms plus 6.0 A padding on each side"
+    }
+  },
+  "KEAP1_BTB": {
+    "pdb_id": "6FFM",
+    "method": "cocrystal",
+    "manuscript_affinity": -9.5,
+    "primary": {
+      "center": [
+        -3.128,
+        6.49,
+        -7.75
+      ],
+      "size": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "derivation": "centroid of 15 heavy atoms of co-crystallised ligand D8N in chain A"
+    }
+  },
+  "IL22": {
+    "pdb_id": "3DLQ",
+    "method": "interface",
+    "manuscript_affinity": -8.4,
+    "primary": {
+      "center": [
+        -4.352,
+        35.696,
+        18.472
+      ],
+      "size": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "derivation": "centroid of 110 atoms in chain(s) I within 5.0 A of partner chain(s) R; 25 interface residues: 47,48,50,53,54,57,61,64,65,67,69,70,71,72,73,74,77,162,165,166,168,169,172,175,179"
+    },
+    "blind_control": {
+      "center": [
+        -12.845,
+        39.77,
+        22.102
+      ],
+      "size": [
+        41.204,
+        53.214,
+        53.991
+      ],
+      "derivation": "whole-protein blind search: bounding box of 1062 receptor atoms plus 6.0 A padding on each side"
+    }
+  },
+  "BCL6": {
+    "pdb_id": "4U2M",
+    "method": "interface",
+    "manuscript_affinity": -8.2,
+    "primary": {
+      "center": [
+        -1.555,
+        20.378,
+        144.751
+      ],
+      "size": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "derivation": "centroid of 221 atoms in chain(s) A within 5.0 A of partner chain(s) A,B,C,D; 47 interface residues: 128,129,130,131,132,133,134,137,138,139,140,141,142,144,145,148,151,152,153,154,165,167,169,170,171,172,174,175,176,181,184,185,186,187,188,190,191,212,213,214,215,216,217,218,239,240,243"
+    },
+    "blind_control": {
+      "center": [
+        -0.969,
+        18.545,
+        146.834
+      ],
+      "size": [
+        51.396,
+        55.125,
+        62.884
+      ],
+      "derivation": "whole-protein blind search: bounding box of 944 receptor atoms plus 6.0 A padding on each side"
+    }
+  },
+  "MCL1": {
+    "pdb_id": "4ZBF",
+    "method": "cocrystal",
+    "manuscript_affinity": -8.2,
+    "primary": {
+      "center": [
+        -30.354,
+        25.108,
+        1.543
+      ],
+      "size": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "derivation": "centroid of 31 heavy atoms of co-crystallised ligand 4M7 in chain A"
+    }
+  },
+  "IL21": {
+    "pdb_id": "3TGX",
+    "method": "interface",
+    "manuscript_affinity": -8.1,
+    "primary": {
+      "center": [
+        41.534,
+        67.073,
+        50.413
+      ],
+      "size": [
+        15.0,
+        15.0,
+        15.0
+      ],
+      "derivation": "centroid of 113 atoms in chain(s) B within 5.0 A of partner chain(s) A; 21 interface residues: 4,5,8,9,11,12,13,15,16,19,23,66,69,70,73,75,76,77,78,79,80"
+    },
+    "blind_control": {
+      "center": [
+        45.276,
+        59.696,
+        56.537
+      ],
+      "size": [
+        50.047,
+        47.418,
+        51.616
+      ],
+      "derivation": "whole-protein blind search: bounding box of 944 receptor atoms plus 6.0 A padding on each side"
+    }
+  }
+}

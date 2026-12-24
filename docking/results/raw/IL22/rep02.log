@@ -1,0 +1,50 @@
+$ /Users/kellocaguiwa/Projects/quercetin-sle/tools/vina --receptor /Users/kellocaguiwa/Projects/quercetin-sle/docking/data/receptors/IL22.pdbqt --ligand /Users/kellocaguiwa/Projects/quercetin-sle/docking/data/ligands/quercetin.pdbqt --center_x -4.352 --center_y 35.696 --center_z 18.472 --size_x 15.0 --size_y 15.0 --size_z 15.0 --exhaustiveness 8 --num_modes 9 --energy_range 3 --cpu 4 --seed 20251102 --out /Users/kellocaguiwa/Projects/quercetin-sle/docking/results/raw/IL22/rep02.pdbqt
+
+AutoDock Vina v1.2.7
+#################################################################
+# If you used AutoDock Vina in your work, please cite:          #
+#                                                               #
+# J. Eberhardt, D. Santos-Martins, A. F. Tillack, and S. Forli  #
+# AutoDock Vina 1.2.0: New Docking Methods, Expanded Force      #
+# Field, and Python Bindings, J. Chem. Inf. Model. (2021)       #
+# DOI 10.1021/acs.jcim.1c00203                                  #
+#                                                               #
+# O. Trott, A. J. Olson,                                        #
+# AutoDock Vina: improving the speed and accuracy of docking    #
+# with a new scoring function, efficient optimization and       #
+# multithreading, J. Comp. Chem. (2010)                         #
+# DOI 10.1002/jcc.21334                                         #
+#                                                               #
+# Please see https://github.com/ccsb-scripps/AutoDock-Vina for  #
+# more information.                                             #
+#################################################################
+
+Scoring function : vina
+Rigid receptor: /Users/kellocaguiwa/Projects/quercetin-sle/docking/data/receptors/IL22.pdbqt
+Ligand: /Users/kellocaguiwa/Projects/quercetin-sle/docking/data/ligands/quercetin.pdbqt
+Grid center: X -4.352 Y 35.696 Z 18.472
+Grid size  : X 15 Y 15 Z 15
+Grid space : 0.375
+Exhaustiveness: 8
+CPU: 4
+Verbosity: 1
+
+Computing Vina grid ... done.
+Performing docking (random seed: 20251102) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1        -6.78          0          0
+   2       -6.521      1.452      3.211
+   3       -6.165      1.722      6.997
+   4       -5.927      1.632      6.674
+   5       -5.866      1.852      7.172
+   6       -5.533      4.053      6.909
+   7       -5.303      3.391      7.443
+   8       -5.282      2.102      7.091
+   9       -5.184      2.368      6.712
+

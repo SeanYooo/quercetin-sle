@@ -1,0 +1,15 @@
+.venv/
+tools/vina
+__pycache__/
+*.pyc
+.DS_Store
+
+# Downloaded inputs and prepared intermediates are reproducible from the scripts.
+docking/data/raw_pdb/
+docking/data/receptors/
+docking/data/ligands/
+
+# Per-replicate Vina logs ARE committed: each contains the exact command line that
+# produced it, and runs.csv is derived from them. The pose files are not - 3.3 MB of
+# coordinates that 05_run_docking.py regenerates from the same seeds.
+docking/results/raw/**/*.pdbqt

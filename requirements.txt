@@ -1,0 +1,11 @@
+# Python dependencies, fully pinned.
+# Installed into ./.venv by docking/scripts/00_setup.sh
+rdkit==2026.9.3
+meeko==0.9.0
+numpy==2.3.4
+pandas==2.3.3
+scipy==1.16.3
+matplotlib==3.10.8
+requests==2.34.2
+gemmi==0.7.4
+pyyaml==6.0.3

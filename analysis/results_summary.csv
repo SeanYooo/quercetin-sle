@@ -1,0 +1,13 @@
+target,label,pdb_id,run_type,site_method,n,mean,sd,best,worst,range,manuscript,delta
+S100A8,S100A8 (calgranulin A),1MR8,blind,whole protein (blind),10,-6.5,0.01,-6.51,-6.49,0.02,-10.1,3.6
+S100A8,S100A8 (calgranulin A),1MR8,primary,whole protein (blind),10,-6.49,0.0,-6.5,-6.49,0.01,-10.1,3.61
+KEAP1_Kelch,KEAP1 Kelch domain,4IFJ,blind,literature binding-site residues,10,-9.44,0.01,-9.46,-9.42,0.03,-9.5,0.06
+KEAP1_BTB,KEAP1 BTB domain (manuscript calls this NRF2),6FFM,primary,co-crystal ligand centroid,10,-4.6,0.04,-4.72,-4.57,0.16,-9.5,4.9
+KEAP1_Kelch,KEAP1 Kelch domain,4IFJ,primary,literature binding-site residues,10,-7.8,0.31,-7.91,-6.9,1.01,-9.5,1.7
+IL22,Interleukin-22,3DLQ,blind,protein-protein interface centroid,10,-7.3,0.01,-7.32,-7.29,0.03,-8.4,1.1
+IL22,Interleukin-22,3DLQ,primary,protein-protein interface centroid,10,-6.77,0.02,-6.8,-6.74,0.06,-8.4,1.63
+BCL6,BCL6 BTB/POZ domain,4U2M,blind,protein-protein interface centroid,10,-6.04,0.01,-6.05,-6.03,0.02,-8.2,2.16
+BCL6,BCL6 BTB/POZ domain,4U2M,primary,protein-protein interface centroid,10,-5.3,0.23,-5.95,-5.2,0.75,-8.2,2.9
+MCL1,MCL-1,4ZBF,primary,co-crystal ligand centroid,10,-8.13,0.19,-8.26,-7.77,0.49,-8.2,0.07
+IL21,Interleukin-21,3TGX,blind,protein-protein interface centroid,10,-6.51,0.03,-6.53,-6.47,0.07,-8.1,1.59
+IL21,Interleukin-21,3TGX,primary,protein-protein interface centroid,10,-4.97,0.0,-4.98,-4.97,0.01,-8.1,3.12

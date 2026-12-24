@@ -1,0 +1,20 @@
+# SHA-256 checksums of the inputs downloaded by 01_fetch_inputs.py.
+# Public databases revise entries; a mismatch means the upstream record
+# changed since this file was written, not that the download failed.
+
+c8af53571cdbac98cc6994296d893d1239d0aa2a4e43de334055b2c100211790  docking/data/raw_pdb/1MR8.pdb
+    source: https://files.rcsb.org/download/1MR8.pdb
+721a8193723300cae322beec1d765c9cb8cc997c7e45b726ba9893f2afd829bc  docking/data/raw_pdb/3DLQ.pdb
+    source: https://files.rcsb.org/download/3DLQ.pdb
+9eb5402ae9bbf5f3aab5f044b8e4e4c5bff3a1e6f3174c273104997090499ec4  docking/data/raw_pdb/3TGX.pdb
+    source: https://files.rcsb.org/download/3TGX.pdb
+00cb7e6e8f2fb041e6dbd872c6654115922010b42605005a41f80e20dc669549  docking/data/raw_pdb/4IFJ.pdb
+    source: https://files.rcsb.org/download/4IFJ.pdb
+edc03c9f21c263347fec86ab5c82cd761d757ec677924520ab998b32ce104560  docking/data/raw_pdb/4U2M.pdb
+    source: https://files.rcsb.org/download/4U2M.pdb
+3f17be9865330579d92e684c9696ec7a2b3a9c584c75d94c9bbe8a58fbcaafdc  docking/data/raw_pdb/4ZBF.pdb
+    source: https://files.rcsb.org/download/4ZBF.pdb
+9cd0b462ae2eee48f07079f7602e6972fa060e831ac0941faef16dc63aafaf69  docking/data/raw_pdb/6FFM.pdb
+    source: https://files.rcsb.org/download/6FFM.pdb
+83c4729871dda858ed7a50789444e9e6114a37dbcd31e18ee2ab579d0c38d80d  docking/data/ligands/quercetin_pubchem.sdf
+    source: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5280343/SDF?record_type=3d

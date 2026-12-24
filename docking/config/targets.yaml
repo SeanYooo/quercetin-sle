@@ -1,0 +1,176 @@
+# Docking configuration for the quercetin / SLE rerun.
+#
+# Every value below is either (a) stated in the original manuscript, (b) inferred
+# from it with the inference recorded in the `provenance` field, or (c) a choice
+# made by this repository because the manuscript does not specify it.
+# See docs/parameters.md for the full audit.
+
+ligand:
+  name: quercetin
+  pubchem_cid: 5280343        # stated in the manuscript (Phase 1.2.2)
+  # The manuscript also docked isoquercetin (CID 5280804) against BCL6 only.
+  # Not reproduced here: this rerun covers quercetin against all seven targets.
+
+vina:
+  # The manuscript names AutoDock Vina but no version and no search settings.
+  # Every results table in the manuscript lists exactly 9 modes, which is Vina's
+  # default num_modes. That is the evidence for treating the original run as
+  # stock settings; exhaustiveness and energy_range are inferred on that basis.
+  exhaustiveness: 8           # INFERRED (Vina default)
+  blind_exhaustiveness: 32    # CHOICE: blind/whole-protein boxes are far larger than
+                              # Vina's recommended 27000 A^3, so the controls are run
+                              # at higher exhaustiveness. This is a convergence check,
+                              # not a comparison to the manuscript.
+  num_modes: 9                # INFERRED from 9 rows in every manuscript table
+  energy_range: 3             # INFERRED (Vina default)
+  cpu: 4
+  replicates: 10              # this repository's choice. The manuscript states no
+                              # replicate count; its tables are headed "Mean Binding
+                              # Affinity (kcal/mol)" but report no n, so whether the
+                              # originals are single runs or means is unknown.
+  seed_base: 20251101         # fixed so the whole run is deterministic
+                              # seed for replicate i (0-based) = seed_base + i
+
+box:
+  # Recovered by rendering Figure 9 of the manuscript at 300 dpi and reading the
+  # AutoDockTools grid panel: 40 x 40 x 40 points at 0.375 A spacing.
+  #   40 * 0.375 = 15.0 A per side
+  # The panel also shows a centre of (9.617, -1.783, -4.29) but does not say which
+  # protein it belongs to, so that centre is not usable and is not applied here.
+  size: [15.0, 15.0, 15.0]    # RECOVERED from Figure 9
+  blind_padding: 6.0          # A added around the bounding box for blind controls
+
+receptor_prep:
+  # The manuscript: "stripped of water molecules, nucleic acid chains, and
+  # unwanted heteroatoms (HETATM), such as non-functional crystallographic
+  # ligands". Followed literally - including structural metals, which are
+  # therefore absent from the S100A8 receptor (see docs/parameters.md).
+  drop_all_hetatm: true
+  keep_altloc: "A"            # CHOICE: keep altloc A or blank; manuscript silent
+  protonation_ph: 7.4         # CHOICE: manuscript silent on protonation
+
+targets:
+  - id: S100A8
+    label: "S100A8 (calgranulin A)"
+    pdb_id: 1MR8
+    chains: [A, B]            # biological homodimer
+    manuscript_affinity: -10.1
+    site:
+      method: whole           # no co-crystal ligand and no published small-molecule
+                              # pocket in this entry; see docs/parameters.md
+      note: >
+        1MR8 contains only Ca2+ ions and water. There is no co-crystallised small
+        molecule to centre a box on and no partner chain to define an interface,
+        so the primary run for this target is a whole-protein (blind) search.
+        A literature search found no experimentally validated small-molecule
+        binding site on S100A8 at all: the quinoline-3-carboxamide
+        (paquinimod/tasquinimod) site is on S100A9, with S100A8 binding at
+        baseline (Bjork et al., PLoS Biol 2009, 7:e1000097). See docs/citations.md.
+        This is the manuscript's headline target (-10.1 kcal/mol) and therefore
+        the result least comparable to the original.
+      blind_control: true     # same box at blind_exhaustiveness, to show whether the
+                              # primary number is limited by search depth
+
+  - id: KEAP1_Kelch
+    label: "KEAP1 Kelch domain"
+    pdb_id: 4IFJ
+    chains: [A]
+    manuscript_affinity: -9.5
+    site:
+      method: residues
+      residues: [334, 363, 380, 382, 414, 415, 483, 508, 525, 530, 555, 572, 602]
+      note: >
+        4IFJ is apo KEAP1 Kelch domain (UniProt Q14145, residues 321-609,
+        confirmed from the DBREF record) with only water present. The box is
+        centred on the Nrf2 ETGE-binding pocket on the propeller axis.
+        Tyr334, Arg380, Asn382, Arg415, Arg483, Tyr525 and Tyr572 are the residues
+        whose alanine substitution impairs Nrf2 binding (Lo et al., EMBO J 2006,
+        25:3605). Ser363, Asn414, Ser508, Gln530, Ser555 and Ser602 complete the
+        five sub-pockets (Molecules 2023, 28, 6003; Molecules 2019, 24, 4085).
+        Numbering is UniProt Q14145 throughout and matches the 4IFJ DBREF, so
+        there is no offset. See docs/citations.md.
+      blind_control: true
+
+  - id: KEAP1_BTB
+    label: "KEAP1 BTB domain (manuscript calls this NRF2)"
+    pdb_id: 6FFM
+    chains: [A]
+    manuscript_affinity: -9.5
+    site:
+      method: cocrystal
+      ligand_resname: D8N
+      ligand_chain: A
+      note: >
+        The manuscript lists 6FFM as "NRF2". It is not. The DBREF record in the
+        PDB file maps 6FFM chain A to UniProt Q14145 (KEAP1_HUMAN) residues
+        48-180, and the entry title is "Crystal structure of human KEAP1 BTB
+        domain in complex with isoxazoline-based inhibitor". NRF2 is a different
+        protein (UniProt Q16236). The study therefore docked quercetin against
+        two KEAP1 constructs, not KEAP1 and NRF2.
+        Caveat on this box: D8N is covalently bonded to Cys151 (LINK record, SG-C05
+        at 1.81 A) and the only SITE residues are Lys131 and Cys151, so the pocket
+        it marks is a small covalent-warhead site, not a cavity shaped for a
+        flavonoid. The construct also carries an engineered S172A mutation
+        (SEQADV record). See docs/citations.md.
+
+  - id: IL22
+    label: "Interleukin-22"
+    pdb_id: 3DLQ
+    chains: [I]               # IL-22; chain R is the IL-22R1 receptor
+    manuscript_affinity: -8.4
+    site:
+      method: interface
+      partner_chains: [R]
+      cutoff: 5.0
+      note: >
+        No co-crystallised small molecule. The box is centred on the IL-22 side of
+        the IL-22/IL-22R1 interface present in the crystal, which is the site a
+        small-molecule modulator would have to occupy.
+      blind_control: true
+
+  - id: BCL6
+    label: "BCL6 BTB/POZ domain"
+    pdb_id: 4U2M
+    chains: [A]
+    residue_range: [128, 252]  # BCL6 portion of the fusion construct
+    manuscript_affinity: -8.2
+    site:
+      method: interface
+      partner_chains: [A, B, C, D]
+      partner_residue_range: [2, 115]   # Miz1/ZBTB17 portion
+      cutoff: 5.0
+      note: >
+        4U2M is a fusion of the ZBTB17/Miz1 POZ domain (residues 2-115, UniProt
+        Q13105) and the BCL6 POZ domain (residues 128-252, UniProt P41182), per
+        the DBREF records. The box is centred on the BCL6 lateral groove, located
+        here as the BCL6 surface contacting the Miz1 portion - the same groove
+        targeted by BCL6 corepressor-site inhibitors.
+      blind_control: true
+
+  - id: MCL1
+    label: "MCL-1"
+    pdb_id: 4ZBF
+    chains: [A]
+    manuscript_affinity: -8.2
+    site:
+      method: cocrystal
+      ligand_resname: 4M7
+      ligand_chain: A
+      note: >
+        4ZBF has ligand 4M7 bound in all twelve chains. Chain A is used. The box
+        is centred on the 4M7 centroid, which sits in the BH3-binding groove.
+
+  - id: IL21
+    label: "Interleukin-21"
+    pdb_id: 3TGX
+    chains: [B]               # IL-21; chain A is the IL-21R receptor
+    manuscript_affinity: -8.1
+    site:
+      method: interface
+      partner_chains: [A]
+      cutoff: 5.0
+      note: >
+        Only glycans (NAG/MAN/BMA/FUC/FUL), sulfate and nickel ions are present,
+        none of them a drug site. The box is centred on the IL-21 side of the IL-21/IL-21R
+        interface, by the same reasoning as IL-22.
+      blind_control: true

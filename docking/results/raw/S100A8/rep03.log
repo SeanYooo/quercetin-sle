@@ -1,0 +1,51 @@
+$ /Users/kellocaguiwa/Projects/quercetin-sle/tools/vina --receptor /Users/kellocaguiwa/Projects/quercetin-sle/docking/data/receptors/S100A8.pdbqt --ligand /Users/kellocaguiwa/Projects/quercetin-sle/docking/data/ligands/quercetin.pdbqt --center_x 18.61 --center_y 11.347 --center_z 36.698 --size_x 61.832 --size_y 49.842 --size_z 63.191 --exhaustiveness 8 --num_modes 9 --energy_range 3 --cpu 4 --seed 20251103 --out /Users/kellocaguiwa/Projects/quercetin-sle/docking/results/raw/S100A8/rep03.pdbqt
+
+AutoDock Vina v1.2.7
+#################################################################
+# If you used AutoDock Vina in your work, please cite:          #
+#                                                               #
+# J. Eberhardt, D. Santos-Martins, A. F. Tillack, and S. Forli  #
+# AutoDock Vina 1.2.0: New Docking Methods, Expanded Force      #
+# Field, and Python Bindings, J. Chem. Inf. Model. (2021)       #
+# DOI 10.1021/acs.jcim.1c00203                                  #
+#                                                               #
+# O. Trott, A. J. Olson,                                        #
+# AutoDock Vina: improving the speed and accuracy of docking    #
+# with a new scoring function, efficient optimization and       #
+# multithreading, J. Comp. Chem. (2010)                         #
+# DOI 10.1002/jcc.21334                                         #
+#                                                               #
+# Please see https://github.com/ccsb-scripps/AutoDock-Vina for  #
+# more information.                                             #
+#################################################################
+
+Scoring function : vina
+Rigid receptor: /Users/kellocaguiwa/Projects/quercetin-sle/docking/data/receptors/S100A8.pdbqt
+Ligand: /Users/kellocaguiwa/Projects/quercetin-sle/docking/data/ligands/quercetin.pdbqt
+Grid center: X 18.61 Y 11.347 Z 36.698
+Grid size  : X 61.832 Y 49.842 Z 63.191
+Grid space : 0.375
+Exhaustiveness: 8
+CPU: 4
+Verbosity: 1
+
+Computing Vina grid ... done.
+Performing docking (random seed: 20251103) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -6.495          0          0
+   2       -6.098      4.472      8.873
+   3       -6.071      1.884      7.083
+   4       -5.935      13.99      16.48
+   5       -5.794         25      27.32
+   6       -5.693      4.152      7.472
+   7       -5.693      14.19      16.11
+   8       -5.652       14.3      15.56
+   9        -5.63      8.652      12.04
+
+WARNING: Search space volume is greater than 27000 Angstrom^3 (See FAQ)

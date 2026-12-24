@@ -1,0 +1,51 @@
+$ /Users/kellocaguiwa/Projects/quercetin-sle/tools/vina --receptor /Users/kellocaguiwa/Projects/quercetin-sle/docking/data/receptors/IL22.pdbqt --ligand /Users/kellocaguiwa/Projects/quercetin-sle/docking/data/ligands/quercetin.pdbqt --center_x -12.845 --center_y 39.77 --center_z 22.102 --size_x 41.204 --size_y 53.214 --size_z 53.991 --exhaustiveness 32 --num_modes 9 --energy_range 3 --cpu 4 --seed 20251105 --out /Users/kellocaguiwa/Projects/quercetin-sle/docking/results/raw/IL22_blind/rep05.pdbqt
+
+AutoDock Vina v1.2.7
+#################################################################
+# If you used AutoDock Vina in your work, please cite:          #
+#                                                               #
+# J. Eberhardt, D. Santos-Martins, A. F. Tillack, and S. Forli  #
+# AutoDock Vina 1.2.0: New Docking Methods, Expanded Force      #
+# Field, and Python Bindings, J. Chem. Inf. Model. (2021)       #
+# DOI 10.1021/acs.jcim.1c00203                                  #
+#                                                               #
+# O. Trott, A. J. Olson,                                        #
+# AutoDock Vina: improving the speed and accuracy of docking    #
+# with a new scoring function, efficient optimization and       #
+# multithreading, J. Comp. Chem. (2010)                         #
+# DOI 10.1002/jcc.21334                                         #
+#                                                               #
+# Please see https://github.com/ccsb-scripps/AutoDock-Vina for  #
+# more information.                                             #
+#################################################################
+
+Scoring function : vina
+Rigid receptor: /Users/kellocaguiwa/Projects/quercetin-sle/docking/data/receptors/IL22.pdbqt
+Ligand: /Users/kellocaguiwa/Projects/quercetin-sle/docking/data/ligands/quercetin.pdbqt
+Grid center: X -12.845 Y 39.77 Z 22.102
+Grid size  : X 41.204 Y 53.214 Z 53.991
+Grid space : 0.375
+Exhaustiveness: 32
+CPU: 4
+Verbosity: 1
+
+Computing Vina grid ... done.
+Performing docking (random seed: 20251105) ... 
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1       -7.288          0          0
+   2       -7.059      1.443      7.156
+   3       -6.863      22.44      23.95
+   4        -6.85      14.53      16.39
+   5       -6.758      1.454      3.004
+   6       -6.742      14.78      16.02
+   7       -6.627      13.57      15.33
+   8       -6.576       22.3      23.87
+   9       -6.476      2.006       6.95
+
+WARNING: Search space volume is greater than 27000 Angstrom^3 (See FAQ)
