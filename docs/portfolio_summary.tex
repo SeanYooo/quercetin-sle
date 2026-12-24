@@ -1,4 +1,4 @@
-% portfolio_summary.tex -- two-page research summary
+% portfolio_summary.tex -- research summary
 % Compile: pdflatex portfolio_summary.tex (run twice so \cite references resolve)
 % Standard TeX Live / MiKTeX / Overleaf packages only. No .bib file, no shell-escape.
 
@@ -16,7 +16,7 @@
 \usepackage[hidelinks]{hyperref}
 
 \hypersetup{
-  pdftitle={Reproducing the molecular docking in a quercetin and systemic lupus erythematosus study},
+  pdftitle={Reproducing a Seven-Target Docking Study from Public Sources},
   pdfauthor={Sean Michael S. Caguiwa}
 }
 
@@ -28,8 +28,8 @@
 \setlength{\parskip}{1pt}
 \setlength{\tabcolsep}{5pt}
 
-\title{\vspace{-1.6em}Reproducing the molecular docking in an \emph{in silico} and
-\emph{in vitro} study of quercetin from shallot for systemic lupus erythematosus}
+\title{\vspace{-1.6em}Reproducing a Seven-Target Docking Study from Public Sources:\\
+Pipeline Verification, Structural Curation, and Reproducibility Requirements}
 
 \author{Sean Michael S. Caguiwa \\
 \small Emiliano Tria Tirona Memorial National Integrated High School, Senior High School Department \\[1pt]
@@ -55,8 +55,9 @@ seven reproduces --- MCL-1, at $-8.13 \pm 0.19$ against a reported $-8.2$~kcal/m
 and it is the only one whose structure holds a drug-like ligand in a characterised
 pocket. The headline result, $-10.1$~kcal/mol against S100A8, does not reproduce under
 any box I can construct, and one target reported as NRF2 is in fact a second KEAP1
-construct. The conclusion is that the docking is not reproducible from the manuscript as
-written --- not that the original conclusions are wrong.
+construct. The conclusion is that the docking is reproducible for one target of seven
+and not for the other six, from the manuscript as written --- not that the original
+conclusions are wrong.
 \end{abstract}
 
 \vspace{-0.8em}
@@ -77,7 +78,7 @@ pharmacokinetics with SwissADME and Osiris, and docked quercetin against seven
 SLE-associated proteins with AutoDock Vina \cite{trott2010,eberhardt2021}. The raw
 wet-lab data no longer exists. This work therefore reproduces only the docking.
 
-\section{The reproducibility problem}
+\section{What reproduction requires}
 
 The manuscript never recorded its grid box coordinates. Its methods text reads, verbatim:
 ``a grid box with specified dimensions (X \AA{} $\times$ Y \AA{} $\times$ Z \AA{}),
@@ -140,14 +141,15 @@ manuscript labels 6FFM as NRF2.
 \begin{minipage}{0.80\linewidth}
 \includegraphics[width=\linewidth]{../figures/affinity_comparison.png}
 \end{minipage}
-\caption{Reproduced affinities against the values reported in the original study. Only
-MCL-1 lands within replicate spread of its reported value.}
+\caption{Reproduced affinities against the values reported in the original study.
+MCL-1 falls within replicate spread of its reported score; the other six differ by
+1.63 to 4.90~kcal/mol.}
 \end{figure}
 }{}
 
 \section{Discussion}
 
-\subsection*{1. 6FFM is not NRF2}
+\subsection*{Structural-record verification: 6FFM is a second KEAP1 construct}
 The DBREF record of 6FFM maps chain A to UniProt Q14145 (KEAP1\_HUMAN), residues
 48--180, and the entry title is ``Crystal structure of human KEAP1 BTB domain in complex
 with isoxazoline-based inhibitor''. NRF2 is UniProt Q16236, a different protein. The
@@ -157,25 +159,31 @@ names \cite{lo2006}. The 6FFM ligand D8N is covalently bonded to Cys151 (LINK re
 1.81~\AA{}) and the deposited site comprises only Lys131 and Cys151: a covalent-warhead
 pocket, not a flavonoid-shaped cavity.
 
-\subsection*{2. Only MCL-1 reproduces}
+\subsection*{Reference case: MCL-1 reproduces to within 0.07~kcal/mol}
 At $-8.13$ against a reported $-8.2$~kcal/mol, MCL-1 lands within 0.07. It is the only
-structure in the set with a drug-like ligand co-crystallised in a characterised pocket,
-which is to say the only target for which the manuscript's own box rule identifies a
-site. Where the original method was well defined, it replicates.
+structure in the set with a drug-like ligand co-crystallised in a characterised pocket
+(4M7 in the BH3 groove). This is not evidence that the manuscript's box rule is
+sufficient: 6FFM's box was placed by the same rule, on its co-crystallised ligand D8N,
+and gives the worst result in the set ($\Delta$~4.90). A co-crystal ligand locates a
+site; it does not guarantee the site suits a flavonoid.
 
-\subsection*{3. Where it fails, a blind box lands closer than the real pocket}
+\subsection*{A blind box lands closer than the site-directed pocket wherever both were run}
 For the KEAP1 Kelch domain, docking into the Nrf2 pocket gives $-7.80$ while a blind
 whole-protein search gives $-9.44$, against a reported $-9.5$. The same direction holds
-for IL-21, IL-22 and BCL6. A blind box lets the search keep the single most favourable
+for IL-21, IL-22 and BCL6 --- with KEAP1 Kelch, the four targets for which both a
+site-directed and a blind box were run. Across
+all targets the blind box closes about a quarter of the total gap. A blind box lets the search keep the single most favourable
 crevice found anywhere on the surface, which inflates the best-mode score. That the
-original's numbers sit closer to the blind runs than to the site-directed ones is
-consistent with boxes that were large or loosely placed.
+reported numbers sit closer to the blind runs than to the site-directed ones is
+consistent with boxes that were large or loosely placed, though it does not establish
+that box placement is the sole cause of every discrepancy.
 
-\subsection*{4. The headline S100A8 result does not reproduce}
+\subsection*{Benchmark comparison: the headline S100A8 result does not reproduce}
 The reported $-10.1$~kcal/mol does not reproduce under any box. The runs give $-6.49$ at
 \texttt{exhaustiveness}~8 and $-6.50$ at 32, agreeing to within 0.02, so the gap is not
-undersampling; and a whole-protein box already contains every site, so it is not
-placement either. For scale, $-10.1$~kcal/mol implies
+undersampling; and a whole-protein box already contains every site, so placement is not
+available as an explanation either. All HETATM were stripped, so this is the
+Ca$^{2+}$-free, closed-cleft form of 1MR8. For scale, $-10.1$~kcal/mol implies
 $K_\mathrm{d} \approx 4 \times 10^{-8}$~M --- nanomolar --- for a flavonoid against a
 93-residue EF-hand protein with no experimentally validated small-molecule binding site
 \cite{bjork2009}.
@@ -189,8 +197,9 @@ $K_\mathrm{d} \approx 4 \times 10^{-8}$~M --- nanomolar --- for a flavonoid agai
   gaps in the table above; small differences between columns should be read as noise.
   \item Box placement here is reconstructed, not recovered, and it is the single largest
   lever on a docking score --- an explanation that is unfalsifiable from the manuscript.
-  \item The conclusion is that the docking is \textbf{not reproducible from the
-  manuscript as written}, \textbf{not} that the original conclusions are wrong.
+  \item The conclusion is that the docking is \textbf{reproducible for one target of
+  seven and not for the other six, from the manuscript as written}, \textbf{not} that
+  the original conclusions are wrong.
 \end{itemize}
 
 \section{Availability}
@@ -201,7 +210,7 @@ are fixed, a rerun on the same platform reproduces the result tables exactly.
 
 \begin{thebibliography}{9}
 \footnotesize
-\setlength{\itemsep}{1pt}
+\setlength{\itemsep}{0pt}
 \setlength{\parskip}{0pt}
 
 \bibitem{trott2010}

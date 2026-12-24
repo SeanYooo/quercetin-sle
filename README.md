@@ -1,6 +1,8 @@
 # Quercetin from shallot (*Allium ascalonicum*) and SLE-associated proteins
 
-**Question:** does quercetin isolated from shallot bind the proteins that drive inflammation and oxidative stress in systemic lupus erythematosus, strongly enough to be worth pursuing? **Finding:** of seven targets, only MCL-1 reproduces — and it is the only one with a real drug-like ligand in its crystal structure. The study's headline result, −10.1 kcal/mol against S100A8, does not reproduce under any box this repository can construct, and one of its seven targets turns out to be a misidentified PDB entry.
+**Question:** what does it take to rebuild a seven-target molecular docking study from public structures and its published methods?
+
+**Finding:** one target of seven reproduces. MCL-1 comes back at −8.13 ± 0.19 against −8.2 reported — a reference case where the binding site is fixed by a drug-like ligand co-crystallised in a characterised pocket. The other six differ by 1.6 to 4.9 kcal/mol, including the study's headline result: −10.1 kcal/mol against S100A8 does not reproduce under any box this repository can construct. Structural-record verification establishes from the DBREF record on 6FFM that the entry reported as NRF2 is a second KEAP1 construct. The docking is reproducible for one target of seven and not for the other six, from the manuscript as written.
 
 This repository has two parts that should not be read the same way:
 
@@ -37,57 +39,68 @@ Blind (whole-protein) controls, exhaustiveness 32 — these are this repository'
 
 ### What the numbers show
 
-**MCL-1 reproduces; almost nothing else does.** At −8.13 ± 0.19 against the manuscript's
-−8.2, MCL-1 lands within 0.07 kcal/mol. It is also the only target in the set with a
-genuine drug-like ligand co-crystallised in a characterised pocket (4M7 in the BH3
-groove), which is to say the only one where "the region surrounding a co-crystallized
-ligand" actually identifies a site. Where the original's method was well defined, it
-replicates.
+A note on the counts below: five targets have a whole-protein blind control, but S100A8's
+primary run is itself a blind search (no pocket is defined for it), so a genuine
+site-directed-versus-blind comparison exists for four targets — BCL6, IL-21, IL-22 and
+KEAP1 Kelch.
 
-**Where it does not reproduce, the blind box gets closer than the real pocket.** This is
-the consistent pattern across the other six targets. The clearest case is the KEAP1
+**MCL-1 is the reproducible reference case.** At −8.13 ± 0.19 against the manuscript's
+−8.2, MCL-1 lands within 0.07 kcal/mol. It is also the only target in the set with a
+drug-like ligand co-crystallised in a characterised pocket (4M7 in the BH3 groove).
+Note what this does not mean: 6FFM's box was placed by the same rule, on the centroid of
+its co-crystallised ligand D8N, and it is the worst result in the set (Δ 4.90). A
+co-crystal ligand locates a site; it does not guarantee the site suits a flavonoid. D8N
+is a covalent warhead bonded to Cys151, 4M7 a drug-like inhibitor in the BH3 groove.
+
+**Site definition is the largest lever this reproduction can test.** Across the four
+targets where both a site-directed and a whole-protein blind box were run, the blind box
+lands closer to the reported value every time. It closes almost all of the KEAP1 Kelch
+gap and about a quarter of the total gap across all targets. The clearest case is the KEAP1
 Kelch domain: docking into the Nrf2 ETGE pocket gives −7.80 ± 0.31, while a blind search
 over the whole domain gives −9.44 ± 0.01 — within 0.06 of the manuscript's −9.5. The
 same direction holds for IL-21 (−4.97 pocket, −6.51 blind, −8.1 reported), IL-22 (−6.77,
 −7.30, −8.4) and BCL6 (−5.30, −6.04, −8.2). A blind box lets the search wander the
 entire surface and keep the single most favourable crevice it finds anywhere, which
-inflates the best-mode score. That the original's numbers sit closer to our blind runs
-than to our site-directed ones is consistent with boxes that were large or loosely
-placed — which is what you would expect from a methods section whose box coordinates
-were never filled in.
+inflates the best-mode score. That the reported numbers sit closer to the blind runs
+than to the site-directed ones is consistent with boxes that were large or loosely
+placed — which is what undocumented coordinates would produce. It does not establish
+that box placement is the sole cause of every discrepancy.
 
-**S100A8, the headline result, does not reproduce at all.** The manuscript reports −10.1
+**Benchmark comparison: the headline S100A8 result does not reproduce.** The manuscript reports −10.1
 kcal/mol. This repository gets −6.49 ± 0.00 from a whole-protein search at
 exhaustiveness 8 and −6.50 ± 0.01 at exhaustiveness 32. Those agree to within 0.02, so
-the gap is not an artefact of search depth: more sampling does not find a better pose,
-because on this structure there is none to find. Nor can the box be blamed, since a
-whole-protein box already contains every possible site. For scale, −10.1 kcal/mol
+the gap is not an artefact of search depth: more sampling does not find a better pose.
+Nor is box placement available as an
+explanation: a whole-protein box already contains every possible site. One caveat the
+receptor preparation owes: all HETATM were stripped, so 1MR8's Ca²⁺ ions are absent and
+quercetin was docked against the Ca²⁺-free, closed-cleft form. For scale, −10.1 kcal/mol
 implies a dissociation constant of roughly 4 × 10⁻⁸ M — nanomolar binding, for a
 flavonoid against a 93-residue EF-hand protein that has no experimentally validated
-small-molecule binding site at all (see [`docs/citations.md`](docs/citations.md)).
+small-molecule binding site (see [`docs/citations.md`](docs/citations.md)).
 
-**The target reported as "NRF2" scores worst of all.** 6FFM is the KEAP1 BTB domain, and
-its ligand D8N is covalently bonded to Cys151 — its site is a two-residue warhead pocket
-(Lys131 and Cys151), not a cavity shaped for a flavonoid. Quercetin scores −4.60 ± 0.04
+**Structural-record verification: the target reported as NRF2.** 6FFM is the KEAP1 BTB domain, and
+its ligand D8N is covalently bonded to Cys151 (LINK record, 1.81 Å) — its site is a
+two-residue warhead pocket (Lys131 and Cys151), not a cavity shaped for a flavonoid.
+NRF2 is a different protein, UniProt Q16236. Quercetin scores −4.60 ± 0.04
 there against the manuscript's −9.5, the largest gap in the table.
 
-**The spread the original could not report.** Vina's search is stochastic, and the
+**Replicate spread, and why reporting n matters.** Vina's search is stochastic, and the
 replicate spread here is mostly small (SD ≤ 0.04 on nine of twelve runs) but not always:
-KEAP1 Kelch has SD 0.31 with a 1.01 kcal/mol range, and one replicate in twelve landed a
+KEAP1 Kelch has SD 0.31 with a 1.01 kcal/mol range, and one replicate of the 120 landed a
 full kcal/mol off its own median. A single unreplicated run can therefore be off by
 about that much by luck alone. The manuscript's tables are headed "Mean Binding
 Affinity" but report no n, so how much of its spread was averaged away is unknown.
 
 ![Replicate spread](figures/replicate_spread.png)
 
-### What this does not show
+### Scope of these results
 
-None of the above says the original team made an error in anything but the 6FFM
-assignment. Box placement is the single largest lever on a docking score, their box
-coordinates were never recorded, and Vina's own benchmarked RMSE (~2.85 kcal/mol)
-exceeds most of the gaps above. The honest summary is that the docking in this study is
-**not reproducible from the manuscript as written** — not that its conclusions are
-wrong.
+The 6FFM assignment is the one substantive error identified here. Everything else is a
+reproducibility gap, not a mistake in the team's work. Box placement is the single
+largest lever on a docking score, the original box coordinates were never recorded, and
+Vina's own benchmarked RMSE (~2.85 kcal/mol) exceeds most of the gaps above. The honest
+summary is that this docking is **reproducible for one target of seven and not for the
+other six, from the manuscript as written** — not that its conclusions are wrong.
 
 ## Full docking parameters
 
@@ -122,15 +135,15 @@ The manuscript's methods text reads, verbatim: *"a grid box with specified dimen
 | MCL-1 | 4ZBF | co-crystal ligand | Centroid of ligand 4M7, chain A |
 | IL-21 | 3TGX | interface | IL-21 (chain B) atoms within 5 Å of IL-21R (chain A) |
 
-### The 6FFM problem
+### Structural-record verification: 6FFM
 
 The manuscript lists **6FFM as "NRF2"**. It is not NRF2. The DBREF record in the PDB file maps 6FFM chain A to UniProt **Q14145 (KEAP1_HUMAN)**, residues 48–180, and the RCSB title is *"Crystal structure of human KEAP1 BTB domain in complex with isoxazoline-based inhibitor"*.
 
 So the original study docked quercetin against **two different KEAP1 constructs** — the Kelch domain (4IFJ) and the BTB domain (6FFM) — and never against NRF2 at all. Both were reported at −9.5 kcal/mol under different names. This repository reproduces 6FFM as what the file actually is and labels it accordingly.
 
-### Other discrepancies noted while transcribing
+### Table and text discrepancies in the manuscript
 
-Checking the manuscript's tables against its own prose turned up four places where they disagree. They are flagged in [`paper/study_summary.md`](paper/study_summary.md) rather than silently resolved: a row-label offset in the SwissADME physicochemical table, a GI-absorption/BBB cell for the prednisone comparator that contradicts the text on the same page, two HPLC figures quoted in the discussion that do not match the printed table, and a denaturation percentage attributed to the wrong sample in the text. None of them affects the docking results reproduced here.
+Checking the manuscript's tables against its own prose turned up four places where they disagree. They are recorded in [`paper/study_summary.md`](paper/study_summary.md) with the conflicting values side by side: a row-label offset in the SwissADME physicochemical table, a GI-absorption/BBB cell for the prednisone comparator that contradicts the text on the same page, two HPLC figures quoted in the discussion that do not match the printed table, and a denaturation percentage attributed to the wrong sample in the text. None of them affects the docking results reproduced here.
 
 ## Limitations
 
