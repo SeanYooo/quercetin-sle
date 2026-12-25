@@ -2,9 +2,11 @@
 % Compile: pdflatex portfolio_summary.tex (run twice so \cite references resolve)
 % Standard TeX Live / MiKTeX / Overleaf packages only. No .bib file, no shell-escape.
 
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper,twocolumn]{article}
 
-\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=1.7cm,bottom=2.1cm,left=1.8cm,right=1.8cm]{geometry}
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -20,31 +22,58 @@
   pdfauthor={Sean Michael S. Caguiwa}
 }
 
-\captionsetup{font=small,labelfont=bf,skip=4pt}
-\titlespacing*{\section}{0pt}{7pt}{2pt}
-\titlespacing*{\subsection}{0pt}{5pt}{1pt}
-\titleformat*{\section}{\large\bfseries}
-\titleformat*{\subsection}{\normalsize\bfseries}
-\setlength{\parskip}{1pt}
-\setlength{\tabcolsep}{5pt}
+% --- Column and paragraph geometry -----------------------------------------
+\setlength{\columnsep}{18pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\linespread{1.06}                      % a little extra leading for screen reading
+\setlength{\emergencystretch}{1.5em}   % keeps narrow columns free of overfull lines
+\raggedbottom                          % slack goes to the column foot, not between sections
 
-\title{\vspace{-1.6em}Reproducing a Seven-Target Docking Study from Public Sources:\\
+% --- Headings ---------------------------------------------------------------
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries\raggedright}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 1pt}{4pt}
+
+% --- Floats, captions and tables -------------------------------------------
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=6pt,justification=justified}
+\captionsetup[table]{skip=6pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\dblfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\dbltextfloatsep}{16pt plus 3pt minus 2pt}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\setcounter{dbltopnumber}{3}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\aboverulesep}{0.5ex}        % booktabs' own airy spacing around rules
+\setlength{\belowrulesep}{0.8ex}
+
+% --- Lists ------------------------------------------------------------------
+\setlist[itemize]{leftmargin=1.2em,labelsep=0.5em,itemsep=4pt,topsep=4pt,parsep=0pt}
+
+% --- Title block ------------------------------------------------------------
+\title{\LARGE Reproducing a Seven-Target Docking Study from Public Sources:\\[2pt]
 Pipeline Verification, Structural Curation, and Reproducibility Requirements}
 
-\author{Sean Michael S. Caguiwa \\
-\small Emiliano Tria Tirona Memorial National Integrated High School, Senior High School Department \\[1pt]
-\small Original study with Kurt Alvin G. Encarnacion, Jhorge Avan S. Germino, Althea Cassandra I. Delara \\
+\author{Sean Michael S. Caguiwa \\[3pt]
+\small Emiliano Tria Tirona Memorial National Integrated High School, Senior High School Department \\[2pt]
+\small Original study with Kurt Alvin G. Encarnacion, Jhorge Avan S. Germino, Althea Cassandra I. Delara \\[2pt]
 \small and Calixe Joe Balbastro; research adviser Ceejay P. Isaac}
 
 \date{\small Original study November 2025; this reproduction December 2026}
 
 \begin{document}
 
+\twocolumn[
+\begin{@twocolumnfalse}
+
 \maketitle
-\vspace{-1.4em}
 
 \begin{abstract}
-\noindent\small
+\noindent
 A 2025 senior high school study docked quercetin isolated from shallot (\emph{Allium
 ascalonicum}) against seven proteins associated with systemic lupus erythematosus (SLE).
 I rebuilt that docking from public sources alone: structures from the RCSB Protein Data
@@ -60,11 +89,16 @@ and not for the other six, from the manuscript as written --- not that the origi
 conclusions are wrong.
 \end{abstract}
 
-\vspace{-0.8em}
+\vspace{2pt}
 {\footnotesize\noindent\textit{Roles.} I was team lead and first author on the original
 study and am sole author of the reproduction reported here. The laboratory work, data
 collection and the original manuscript were the work of the five-person student team
 named above.\par}
+
+\vspace{1.4em}
+
+\end{@twocolumnfalse}
+]
 
 \section{Background}
 
@@ -106,11 +140,12 @@ Apple Silicon laptop. Five targets also received a whole-protein blind control a
 
 \section{Results}
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
-\small
 \caption{Best-mode affinity (kcal/mol), mean $\pm$ SD over ten replicates at fixed seeds,
 against the value reported in the original study.}
+\label{tab:affinities}
+\small
 \begin{tabular}{llrrr}
 \toprule
 Target & PDB & Site-directed & Blind & Original \\
@@ -125,31 +160,34 @@ KEAP1 BTB domain   & 6FFM & $-4.60 \pm 0.04$ & ---              & $-9.5$  \\
 \bottomrule
 \end{tabular}
 
-\vspace{3pt}
-\begin{minipage}{0.94\linewidth}
+\vspace{7pt}
+\begin{minipage}{0.86\textwidth}
 \footnotesize
 MCL-1 and KEAP1 BTB have co-crystallised ligands, so no blind control was run for them.
 The S100A8 ``site-directed'' value is itself a blind search, because no pocket is defined
 for that protein; its blind column is the same box at \texttt{exhaustiveness}~32. The
 manuscript labels 6FFM as NRF2.
 \end{minipage}
-\end{table}
+\end{table*}
 
 \IfFileExists{../figures/affinity_comparison.png}{%
-\begin{figure}[htbp]
+\begin{figure*}[t]
 \centering
-\begin{minipage}{0.80\linewidth}
-\includegraphics[width=\linewidth]{../figures/affinity_comparison.png}
-\end{minipage}
+\includegraphics[width=0.80\textwidth]{../figures/affinity_comparison.png}
 \caption{Reproduced affinities against the values reported in the original study.
 MCL-1 falls within replicate spread of its reported score; the other six differ by
 1.63 to 4.90~kcal/mol.}
-\end{figure}
+\label{fig:affinities}
+\end{figure*}
+
+Table~\ref{tab:affinities} reports the reproduced affinities against the values published
+in the original study, and Figure~\ref{fig:affinities} plots the same comparison.
 }{}
 
 \section{Discussion}
 
 \subsection*{Structural-record verification: 6FFM is a second KEAP1 construct}
+
 The DBREF record of 6FFM maps chain A to UniProt Q14145 (KEAP1\_HUMAN), residues
 48--180, and the entry title is ``Crystal structure of human KEAP1 BTB domain in complex
 with isoxazoline-based inhibitor''. NRF2 is UniProt Q16236, a different protein. The
@@ -160,6 +198,7 @@ names \cite{lo2006}. The 6FFM ligand D8N is covalently bonded to Cys151 (LINK re
 pocket, not a flavonoid-shaped cavity.
 
 \subsection*{Reference case: MCL-1 reproduces to within 0.07~kcal/mol}
+
 At $-8.13$ against a reported $-8.2$~kcal/mol, MCL-1 lands within 0.07. It is the only
 structure in the set with a drug-like ligand co-crystallised in a characterised pocket
 (4M7 in the BH3 groove). This is not evidence that the manuscript's box rule is
@@ -168,17 +207,19 @@ and gives the worst result in the set ($\Delta$~4.90). A co-crystal ligand locat
 site; it does not guarantee the site suits a flavonoid.
 
 \subsection*{A blind box lands closer than the site-directed pocket wherever both were run}
+
 For the KEAP1 Kelch domain, docking into the Nrf2 pocket gives $-7.80$ while a blind
 whole-protein search gives $-9.44$, against a reported $-9.5$. The same direction holds
 for IL-21, IL-22 and BCL6 --- with KEAP1 Kelch, the four targets for which both a
-site-directed and a blind box were run. Across
-all targets the blind box closes about a quarter of the total gap. A blind box lets the search keep the single most favourable
+site-directed and a blind box were run. Across all targets the blind box closes about a
+quarter of the total gap. A blind box lets the search keep the single most favourable
 crevice found anywhere on the surface, which inflates the best-mode score. That the
 reported numbers sit closer to the blind runs than to the site-directed ones is
 consistent with boxes that were large or loosely placed, though it does not establish
 that box placement is the sole cause of every discrepancy.
 
 \subsection*{Benchmark comparison: the headline S100A8 result does not reproduce}
+
 The reported $-10.1$~kcal/mol does not reproduce under any box. The runs give $-6.49$ at
 \texttt{exhaustiveness}~8 and $-6.50$ at 32, agreeing to within 0.02, so the gap is not
 undersampling; and a whole-protein box already contains every site, so placement is not
@@ -190,7 +231,7 @@ $K_\mathrm{d} \approx 4 \times 10^{-8}$~M --- nanomolar --- for a flavonoid agai
 
 \section{Limitations}
 
-\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\begin{itemize}
   \item \emph{In silico} only. Docking scores are predicted binding affinities, not
   evidence of a therapeutic effect.
   \item AutoDock Vina's authors report a standard error of 2.85~kcal/mol for its scoring
@@ -214,7 +255,7 @@ are fixed, a rerun on the same platform reproduces the result tables exactly.
 
 \begin{thebibliography}{9}
 \footnotesize
-\setlength{\itemsep}{0pt}
+\setlength{\itemsep}{2pt}
 \setlength{\parskip}{0pt}
 
 \bibitem{trott2010}
