@@ -1,0 +1,65 @@
+# Checks that the published table is still what the committed logs produce.
+#
+# What this proves: the 120 Vina logs in docking/results/raw/ are the primary
+# record, and runs.csv, results_summary.csv and results_table.md are derived
+# from them. This job rebuilds all three and fails if any differs from what is
+# committed.
+#
+# Checked by reintroducing two regressions and confirming the job fails:
+#   - The historical parser bug (requiring a decimal point in the RMSD columns,
+#     which drops mode 1 because Vina prints its RMSDs as "0", not "0.000").
+#     06_rebuild_runs_csv.py catches this itself and exits with
+#     "no parsable logs found", so the job fails at the rebuild step.
+#   - A silent numeric change (aggregating modes 1-2 instead of mode 1). Both
+#     scripts exit 0 and the numbers simply come out different, so only the
+#     diff below catches it. This is the failure class the diff exists for.
+#
+# What this does NOT prove: nothing about the docking itself, the structures,
+# the box placement, or any conclusion drawn from the numbers. No docking runs
+# here. A green check means the arithmetic from logs to table is unchanged and
+# reproducible. It is not scientific validation. It also takes the logs as
+# authentic: an edited log produces a table that matches it.
+#
+# RUN_METADATA.json is not diffed because three of its fields (rebuilt_from,
+# vina_version, platform) describe whichever machine did the rebuilding, so it
+# would differ on every run. Two consequences worth knowing:
+#   - Its "jobs" field duplicates replicate counts and seeds that runs.csv
+#     carries, so that part is still covered by the diff below.
+#   - Its "boxes" field records each box centre, size and derivation, and that
+#     geometry appears in none of the diffed files (results_summary.csv takes
+#     only pdb_id, method and manuscript_affinity from boxes.json). So editing
+#     a centre or size in docking/config/boxes.json, which would desynchronise
+#     the recorded geometry from the logs actually run, passes this check
+#     silently. Catching that needs a cross-check of boxes.json against the
+#     command lines recorded in the logs, which this job does not do.
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  derivation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      # Only what the derivation needs, at the versions requirements.txt pins.
+      # That file also pins rdkit, meeko and matplotlib, which prepare inputs
+      # and draw figures rather than rebuild the table. numpy is pinned here
+      # too: pandas would otherwise pull whatever is current, which is not what
+      # requirements.txt says this pipeline runs on.
+      - run: pip install numpy==2.3.4 pandas==2.3.3 pyyaml==6.0.3
+      - name: Rebuild runs.csv from the committed logs
+        run: python docking/scripts/06_rebuild_runs_csv.py
+      - name: Rebuild the summary and the table
+        run: python analysis/aggregate_results.py
+      - name: The rebuilt results must match what is committed
+        run: |
+          git diff --exit-code -- \
+            docking/results/runs.csv \
+            analysis/results_summary.csv \
+            analysis/results_table.md
